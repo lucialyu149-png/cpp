@@ -1,0 +1,49 @@
+using namespace std;
+
+struct Item {
+    int id;
+    string name;
+};
+
+int binarySearch(Item* items, int size, int targetId) {
+    int left = 0;
+    int right = size - 1;
+
+    while (left <= right) {
+        int mid = (left + right) / 2;
+
+        if (items[mid].id == targetId) {
+            return mid
+        } else if (items[mid].id < targetId) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    return -1
+}
+
+int main() {
+    const int SIZE = 100;
+
+    Item* items = new Item[SIZE];
+    
+    for (int i = 0; i < SIZE; i++) {
+        items[i].id = i + 1; // ID从1到100
+        items[i].name = "Item_" + to_string(i + 1)
+    int searchId;
+    cout << "type in ID (1-100): ";
+    cin >> searchId;
+    
+    int result = binarySearch(items, SIZE, searchId);
+    
+
+    if (result != -1) {
+        cout << "find ID: " << items[result].id 
+             << ", name: " << items[result].name << endl;
+    } else {
+        cout << "ID " << searchId << " not find" << endl;
+    }
+    
+  
+    delete[] items
